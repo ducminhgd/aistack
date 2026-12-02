@@ -1,9 +1,12 @@
 ---
 tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*), Bash(git diff:*)
-argument-hint: [message]
 description: Create a git commit with context
-version: 1.0
+tags: git
+version: 1.1
 ---
+# Git commit
+
+Create a git commit, get current context and write a concise commit message
 
 ## Context
 
