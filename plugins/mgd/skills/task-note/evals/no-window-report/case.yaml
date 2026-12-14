@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: no-window-report
+expected_outcome: |
+  All open tasks and the epic, soonest due first with no-due tasks last by priority, and a line on what closed in the last 7 days (2 Done, 1 Cancelled).

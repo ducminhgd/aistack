@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: week-report
+expected_outcome: |
+  A report for 2026-12-14 to 2026-12-20, soonest due first: overdue SSL cert, today's two tasks, Move refunds API (12-17), Write load tests (12-18), then Update README (in progress, no due). Excludes tasks due after Sunday. Closed this week: 1 Done, 1 Cancelled.
