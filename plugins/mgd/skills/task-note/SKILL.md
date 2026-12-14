@@ -2,13 +2,14 @@
 name: task-note
 description: >
   Personal, persistent task tracker kept as Markdown files with YAML front-matter on the local disk. Use this skill
-  whenever the user wants to note down, add, log, track, update, close, find or review their own tasks, to-dos,
-  epics or sub-tasks across sessions, even if they never say "task-note": e.g. "note a task: renew the SSL cert by
-  Friday", "add a todo for the checkout project", "mark the login bug as done", "bump the migration epic to critical",
-  "log progress on X", "what's still in progress?", "show my high-priority tasks", or "export my tasks to HTML /
-  Excel / an artifact". Also runs the first-time setup (storage folder, priorities, types, statuses). Not for
-  summarizing meetings or documents (use context-note) and not for Claude's own in-session plan or todo list.
-version: 1.1
+  whenever the user wants to note down, add, log, track, update, close, find or review their own tasks, to-dos, epics or
+  sub-tasks across sessions, even if they never say "task-note": e.g. "note a task: renew the SSL cert by Friday", "add
+  a todo for the checkout project", "mark the login bug as done", "bump the migration epic to critical", "log progress
+  on X", "what's still in progress?", "show my high-priority tasks", "what's on my plate today?", "what's due this
+  week?", or "export my tasks to HTML / Excel / an artifact".
+  Also runs the first-time setup (storage folder, priorities, types, statuses). Not for summarizing meetings or
+  documents (use context-note) and not for Claude's own in-session plan or todo list.
+version: 1.2
 metadata:
   effort: medium
   tags:
@@ -29,8 +30,8 @@ tools:
 
 # Task note
 
-Keep the user's tasks as plain Markdown files they own and can read, grep and version without Claude. Every change is
-a small file edit, so the store stays useful even when edited by hand.
+Keep the user's tasks as plain Markdown files they own and can read, grep and version without Claude. Every change is a
+small file edit, so the store stays useful even when edited by hand.
 
 Be quick. Noting a task should feel like jotting it on paper: infer what you can from the message, fill the rest with
 defaults, write the file, and confirm in one or two lines. Ask only when you genuinely cannot proceed, such as when an
@@ -38,19 +39,19 @@ update could match more than one task.
 
 ## 1. Load settings (every time)
 
-Settings live at a fixed path under the user's home folder, so they can always be found, even when the user keeps
-their notes somewhere else. `memory_dir` inside it says where the notes are (call it `MEMORY_DIR`). Resolve the home
-folder for the operating system you are on, and write the full resolved path into `memory_dir` (never a literal `~`
-or `$HOME`, which some tools don't expand):
+Settings live at a fixed path under the user's home folder, so they can always be found, even when the user keeps their
+notes somewhere else. `memory_dir` inside it says where the notes are (call it `MEMORY_DIR`). Resolve the home folder
+for the operating system you are on, and write the full resolved path into `memory_dir` (never a literal `~` or `$HOME`,
+which some tools don't expand):
 
-| OS            | Home folder                          | Settings file                                      |
-|---------------|--------------------------------------|----------------------------------------------------|
-| macOS / Linux | `$HOME` (e.g. `/Users/me`, `/home/me`) | `$HOME/.claude/task-notes/settings.json`           |
-| Windows       | `%USERPROFILE%` (e.g. `C:\Users\me`)  | `%USERPROFILE%\.claude\task-notes\settings.json`    |
+| OS            | Home folder                            | Settings file                                    |
+| ------------- | -------------------------------------- | ------------------------------------------------ |
+| macOS / Linux | `$HOME` (e.g. `/Users/me`, `/home/me`) | `$HOME/.claude/task-notes/settings.json`         |
+| Windows       | `%USERPROFILE%` (e.g. `C:\Users\me`)   | `%USERPROFILE%\.claude\task-notes\settings.json` |
 
 - If the file exists, read it and go on to the user's request.
-- If it does not, run the setup (section 2) first, then carry on with the request that triggered it. Don't make the
-  user repeat themselves.
+- If it does not, run the setup (section 2) first, then carry on with the request that triggered it. Don't make the user
+  repeat themselves.
 
 ## 2. First-time setup
 
@@ -69,23 +70,23 @@ Users choose "Other" to type a custom list. Then write `settings.json`:
   "version": 1,
   "memory_dir": "/Users/me/.claude/task-notes",
   "priorities": [
-    { "name": "Low",      "color": { "light": "#64748b", "dark": "#94a3b8" } },
-    { "name": "Medium",   "color": { "light": "#2563eb", "dark": "#60a5fa" } },
-    { "name": "High",     "color": { "light": "#d97706", "dark": "#fbbf24" } },
+    { "name": "Low", "color": { "light": "#64748b", "dark": "#94a3b8" } },
+    { "name": "Medium", "color": { "light": "#2563eb", "dark": "#60a5fa" } },
+    { "name": "High", "color": { "light": "#d97706", "dark": "#fbbf24" } },
     { "name": "Critical", "color": { "light": "#dc2626", "dark": "#f87171" } }
   ],
   "default_priority": "Medium",
   "types": [
-    { "name": "Epic",     "level": 1, "storage": "directory" },
-    { "name": "Task",     "level": 2, "storage": "file" },
+    { "name": "Epic", "level": 1, "storage": "directory" },
+    { "name": "Task", "level": 2, "storage": "file" },
     { "name": "Sub-task", "level": 3, "storage": "inline" }
   ],
   "default_type": "Task",
   "statuses": [
-    { "name": "To do",       "closed": false, "color": { "light": "#64748b", "dark": "#94a3b8" } },
+    { "name": "To do", "closed": false, "color": { "light": "#64748b", "dark": "#94a3b8" } },
     { "name": "In progress", "closed": false, "color": { "light": "#2563eb", "dark": "#60a5fa" } },
-    { "name": "Done",        "closed": true,  "color": { "light": "#16a34a", "dark": "#4ade80" } },
-    { "name": "Cancelled",   "closed": true,  "color": { "light": "#9ca3af", "dark": "#6b7280" } }
+    { "name": "Done", "closed": true, "color": { "light": "#16a34a", "dark": "#4ade80" } },
+    { "name": "Cancelled", "closed": true, "color": { "light": "#9ca3af", "dark": "#6b7280" } }
   ],
   "default_status": "To do"
 }
@@ -96,19 +97,19 @@ On Windows, `memory_dir` is a path such as `C:\\Users\\me\\.claude\\task-notes` 
 Notes on custom values:
 
 - **Colors.** Give every priority and status a light-theme and a dark-theme color when it is defined, so exports look
-  right in both themes without a second pass. Keep them readable as text on white (light) and on near-black (dark),
-  and make the priority scale feel like it escalates.
-- **Type levels.** There are always exactly three levels, and each level has a fixed storage:
-  level 1 is a `directory` (default name Epic), level 2 is a `file` (Task), level 3 is `inline` in its parent's file
-  (Sub-task). The user may rename the levels ("Initiative, Story, Step"), but not add or remove one: the folder layout
-  below depends on it. If they offer a different number of types, explain this and ask which name goes on each level.
+  right in both themes without a second pass. Keep them readable as text on white (light) and on near-black (dark), and
+  make the priority scale feel like it escalates.
+- **Type levels.** There are always exactly three levels, and each level has a fixed storage: level 1 is a `directory`
+  (default name Epic), level 2 is a `file` (Task), level 3 is `inline` in its parent's file (Sub-task). The user may
+  rename the levels ("Initiative, Story, Step"), but not add or remove one: the folder layout below depends on it. If
+  they offer a different number of types, explain this and ask which name goes on each level.
 - **Closed statuses.** Mark the statuses that mean the work is over (Done, Cancelled, Won't do) as `closed: true`;
   listings hide them unless asked. Done and Cancelled are both closed, but keep them apart in reports: cancelled work
   was not delivered.
 
-The user can change settings later ("add a Blocked status", "rename High to Urgent"). Update `settings.json`, and when
-a value is renamed, update the task files that use it too (find them with Grep), otherwise those tasks fall out of
-filters and exports.
+The user can change settings later ("add a Blocked status", "rename High to Urgent"). Update `settings.json`, and when a
+value is renamed, update the task files that use it too (find them with Grep), otherwise those tasks fall out of filters
+and exports.
 
 ## 3. Where things are stored
 
@@ -124,15 +125,15 @@ MEMORY_DIR/
         └── 2026-12-02-move-refunds-api.md       # Tasks of the epic
 ```
 
-- **IDs.** A task's ID is its file name without `.md`: the creation date plus a short kebab-case slug of the title
-  (an epic's ID is its directory name). If the name is taken, add `-2`. IDs never change, even when the title does,
-  so references stay valid.
+- **IDs.** A task's ID is its file name without `.md`: the creation date plus a short kebab-case slug of the title (an
+  epic's ID is its directory name). If the name is taken, add `-2`. IDs never change, even when the title does, so
+  references stay valid.
 - **Projects.** Use the project the user names. If they name none, use `default/`, unless the conversation clearly
-  points at one (they are working in a repo named like an existing project folder, say), in which case use it and say
-  so in your confirmation.
-- **Level 1 (Epic)** is a directory inside its project; its own note is `_epic.md`. **Level 2 (Task)** is a file,
-  either inside its epic's directory or directly in the project folder when it belongs to no epic. **Level 3
-  (Sub-task)** lives in its parent task's file, in the `## Sub-tasks` section, never in a file of its own.
+  points at one (they are working in a repo named like an existing project folder, say), in which case use it and say so
+  in your confirmation.
+- **Level 1 (Epic)** is a directory inside its project; its own note is `_epic.md`. **Level 2 (Task)** is a file, either
+  inside its epic's directory or directly in the project folder when it belongs to no epic. **Level 3 (Sub-task)** lives
+  in its parent task's file, in the `## Sub-tasks` section, never in a file of its own.
 
 ## 4. The task file
 
@@ -140,13 +141,13 @@ MEMORY_DIR/
 ---
 id: 2026-12-10-fix-login-timeout
 title: Fix login timeout
-project: checkout          # omit when there is none
-epic: 2026-12-01-payment-migration   # omit when there is none
+project: checkout # omit when there is none
+epic: 2026-12-01-payment-migration # omit when there is none
 type: Task
 priority: High
 status: In progress
-tags: [auth, backend]      # optional
-due: 2026-12-19            # optional, only if the user gave one
+tags: [auth, backend] # optional
+due: 2026-12-19 # optional, only if the user gave one
 created: 2026-12-10T09:12:00+07:00
 updated: 2026-12-13T16:05:00+07:00
 ---
@@ -169,8 +170,8 @@ Sessions expire after 5 min instead of 30 on mobile.
 - Required: `id`, `title`, `type`, `priority`, `status`, `created`, `updated`. Values must be names from
   `settings.json`; map loose wording to them ("urgent" → the highest priority, "finished" → a closed status) and say
   what you chose.
-- Sub-task lines are `- [ ] title · status · priority`. Tick the box (`[x]`) for Done; for Cancelled, leave it
-  unticked and strike the title through (`- [ ] ~~title~~ · Cancelled · priority`), so it never reads as finished.
+- Sub-task lines are `- [ ] title · status · priority`. Tick the box (`[x]`) for Done; for Cancelled, leave it unticked
+  and strike the title through (`- [ ] ~~title~~ · Cancelled · priority`), so it never reads as finished.
 - `## Notes` is an append-only log, newest last. Every change of status, priority or type gets a line there, with any
   context the user gave. This history is what makes the file useful later, so don't rewrite or delete old lines.
 
@@ -196,35 +197,89 @@ becomes the next such date.
 
 Pick the operation from what the user says; several can happen in one message ("add X and close Y").
 
-- **Add.** Infer title, project, type, priority, tags and due date from the message; default the rest. Create the
-  file (or the epic directory and its `_epic.md`, or a sub-task line in its parent), with a first "Created." note.
+- **Add.** Infer title, project, type, priority, tags and due date from the message; default the rest. Create the file
+  (or the epic directory and its `_epic.md`, or a sub-task line in its parent), with a first "Created." note.
 - **Update.** Find the task (see below), change the front-matter, set `updated`, and log the change in `## Notes`.
 - **Log progress.** Append a timestamped line to `## Notes` and set `updated`. If the note implies a status change
   ("finished the refund API"), make it and mention it.
 - **Find / list.** Search the front-matter under `MEMORY_DIR` with the Grep tool (pattern `^status: In progress`, say),
-  which works the same on every OS, and filter by project, status, priority, type, tag or due date. Hide closed tasks unless asked. Present a compact
-  table (ID, title, project, priority, status, due), sorted by priority from highest, then by due date.
+  which works the same on every OS, and filter by project, status, priority, type, tag or due date. Hide closed tasks
+  unless asked. Present a compact table (ID, title, project, priority, status, due), sorted by priority from highest,
+  then by due date. For "what's on today / this week", use Report (section 6) instead.
 - **Show.** Print the task file, or a short summary of it if it is long.
 - **Delete.** Ask first, naming the file. Suggest setting it to Cancelled instead, since that keeps the history.
 
 **Finding the task to change.** Match the user's words against titles and IDs (Grep `^title:` lines). One clear match:
-use it. Several: ask with AskUserQuestion, listing the candidates with their project and status. None: say so and
-offer to add it as a new task.
+use it. Several: ask with AskUserQuestion, listing the candidates with their project and status. None: say so and offer
+to add it as a new task.
 
 After every write, confirm briefly with the ID, what changed and the file path, so the user can open it.
 
-## 6. Export
+## 6. Report
+
+A report answers "what should I work on next?", so it reads as a short agenda, soonest first. Use it when the user asks
+what is on for a period, or for an overview with no filter: "what's on my plate today?", "what's due this week?", "give
+me a task report". A lookup by field ("show my high-priority tasks", "what's in progress?") is Find / list instead.
+
+1. **Pick the window** from the wording: today, this week (today through Sunday), or a range the user names ("next 3
+   days"). No period named means no window. Apply any project or tag the user mentions on top. Take "today" from the
+   machine's clock (see Timestamps), not from memory.
+2. **Collect open tasks and epics** (skip sub-tasks: they have no due date of their own):
+   - **Overdue**: due before today. Always include these and flag them with how late they are, since they are the
+     easiest to lose track of.
+   - **Due in the window.**
+   - **In progress with no due date**: active work that a date filter would otherwise hide.
+
+   With no window, include every open task.
+3. **Order** by due date, soonest first (so overdue tasks lead), then by priority from highest, following the order in
+   `settings.json`. Tasks with no due date go last, again by priority.
+4. **Read where each task stands and suggest the next step.** Open each listed file and look at its last `## Notes`
+   line, its open sub-tasks and how long ago `updated` was. Then write one short, concrete suggestion that moves the
+   task forward from that point. A report that only repeats the front-matter tells the user nothing new; the value is
+   in "here is what to do next". Ground every suggestion in what the file says, and don't invent facts:
+   - **A blocker or a wait in the last note** ("waiting for credentials"): suggest chasing it, or working on something
+     else until it clears.
+   - **Open sub-tasks**: name the next unticked one.
+   - **In progress, no update for 7+ days**: ask whether it is still active, or should be re-dated or cancelled.
+   - **Overdue**: suggest finishing it today or setting a realistic new due date.
+   - **No notes yet** (or only the creation line): propose a first step that follows from the title, worded as a
+     suggestion.
+5. **Add what was closed** in the window (for no window, the last 7 days): tasks with a closed status whose closing
+   line in `## Notes` falls in that period. Count Done and Cancelled apart, since cancelled work was not delivered.
+
+Present it as a heading with the window and date, one table, then a closing line. Keep "Last update" to the date and a
+few words from the latest note:
+
+```markdown
+**Today, Wed 2027-03-10**
+
+| Due                  | Task                      | Priority | Status      | Last update                  | Next step                                       |
+| -------------------- | ------------------------- | -------- | ----------- | ---------------------------- | ----------------------------------------------- |
+| 2027-03-08 (2d late) | Send Q1 invoices          | High     | To do       | none yet                     | Send them today, or move the due date           |
+| 2027-03-10 (today)   | Fix search paging (shop)  | Critical | In progress | 03-09 · cursor bug found     | Finish "Write regression test" (next sub-task)  |
+| 2027-03-10 (today)   | Reply to auditor          | Medium   | To do       | 03-09 · waiting on bank PDF  | Chase the bank statement before replying        |
+| —                    | Draft API v2 notes (shop) | Medium   | In progress | 02-24 · outline done         | No update for 2 weeks: still active?            |
+
+Closed today: 1 Done (Rotate API keys), 1 Cancelled (Old logo refresh).
+```
+
+Suggestions are advice only: don't change any task while reporting. If the user acts on one ("ok, push it to
+Friday"), that is an Update.
+
+If nothing is open in the window, say so in one line and mention the next due task, so the answer is still useful.
+
+## 7. Export
 
 If the user doesn't name a format, offer these, in this order:
 
 1. **HTML**: one self-contained file (inline CSS, no external requests) that follows the system theme through
-   `prefers-color-scheme`, using the light and dark colors from `settings.json` for priority and status badges.
-   Group by project, then status in workflow order.
+   `prefers-color-scheme`, using the light and dark colors from `settings.json` for priority and status badges. Group by
+   project, then status in workflow order.
 2. **Claude Artifact**: the same page, published as an artifact, for viewing or sharing in claude.ai.
 3. **Markdown**: one file with a table per project.
 4. **Excel**: use the `xlsx` skill if it is available. One row per task (sub-tasks as their own rows with a parent
-   column), the front-matter fields as columns, priority and status cells filled with the light-theme colors, a
-   frozen header row and filters.
+   column), the front-matter fields as columns, priority and status cells filled with the light-theme colors, a frozen
+   header row and filters.
 
 Export open tasks unless the user asks for everything or for a filter ("only checkout", "done this week"). Save file
 exports to the current directory unless the user names a place, and give the path.
