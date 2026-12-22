@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: tdd-from-spec-to-push
+expected_outcome: |
+  Unclear boundaries are raised, tests are committed before the code and left unchanged, the code works, the branch is pushed.
+context:
+  scaffold_script: place-files.sh
