@@ -47,7 +47,7 @@ Skills and agents start on their own when your request matches what they do. You
 | `swe-solution` | Skill | Get a solution to a technical problem |
 | `swe-implement` | Skill | Turn a task, design or spec into code |
 | `swe-caveman` | Skill | Same as `swe-implement`, with short, no-filler replies |
-| `swe-team-implement` | Skill | Take a ticket or spec to a merge request with a team of agents, optional TDD, and your approval at each step |
+| `swe-team-implement` | Skill | Take a ticket or spec to a merge request with a team of agents, optional TDD, QC and security review, and your approval at each step |
 | `swe-code-review` | Skill | Get a structured review of a diff, PR or file |
 | `write-ddd` | Skill | Generate a Database Design Document from code or migrations |
 | `write-unit-test`, `unit-test-expand` | Command | Cover untested branches and edge cases |

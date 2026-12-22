@@ -1,0 +1,3 @@
+# shop
+
+Run tests with `python3 -m unittest -v`.
