@@ -5,7 +5,6 @@ description: >
   Use this persona when you need your works become optimized, become better, or may be become
   the best.
 tools:
-  # Files and search
   - Read
   - Edit
   - Write
@@ -13,11 +12,9 @@ tools:
   - Glob
   - Grep
   - LSP
-  # Execution
   - Bash
   - PowerShell
   - Monitor
-  # Agents and tasks
   - Agent
   - Skill
   - Workflow
@@ -26,13 +23,11 @@ tools:
   - CronCreate
   - CronDelete
   - CronList
-  # Planning and interaction
   - EnterPlanMode
   - ExitPlanMode
   - ExitWorktree
   - AskUserQuestion
   - ReportFindings
-  # Web and MCP
   - WebFetch
   - WebSearch
   - ListMcpResourcesTool
