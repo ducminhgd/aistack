@@ -253,6 +253,9 @@ if the user asks; otherwise give its path in the final report.
    create` for GitHub. The description contains: what changed, why, the work packages, tests performed, the security scan
    verdict with counts per severity (no exploit details or secret values), open QC and security findings, and potential
    impacts.
+   Assign every merge or pull request to the user: add `--assignee @me` to the create command, in each repository. Then
+   read each request back and check that the user is the assignee; if not, fix it with
+   `glab mr update <id> --assignee <username>` or `gh pr edit <number> --add-assignee @me`.
 
 ## Step 8 — Final report
 
@@ -263,7 +266,7 @@ Report to the user:
 - QC findings: fixed, and still open (with severity).
 - Security scan: whether it ran (and how — OS Trivy or Docker, version), verdict, findings fixed and still open by
   severity (Introduced vs Pre-existing), and the report path. If it was skipped or Trivy failed, say so plainly.
-- Delivery: branch name, commits, whether it was pushed, merge request link (if created).
+- Delivery: branch name, commits, whether it was pushed, merge request link and assignee (if created).
 - A short before/after comparison of the behaviour that changed.
 - Anything skipped or not verified, stated plainly.
 

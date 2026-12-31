@@ -355,6 +355,9 @@ user's approval. Report pre-existing and lower findings without fixing them.
 4. Commit, push the branch (never force-push), and open the request: `glab mr create` for GitLab, `gh pr create` for
    GitHub, according to `git remote -v`. If the push hook asks about a failed or skipped check, that is the user's call.
    If the CLI is missing or unauthenticated, give the user the description and the manual steps.
+5. Assign every merge or pull request to the user: add `--assignee @me` to the create command. When there are several
+   repositories, do this for each one. Then read each request back and check that the user is the assignee; if not, fix
+   it with `glab mr update <id> --assignee <username>` or `gh pr edit <number> --add-assignee @me`.
 
-Finish by reporting the merge request link, commits, test results, review findings still open, changes to frozen tests,
-and anything skipped or unverified.
+Finish by reporting the merge request link and assignee, commits, test results, review findings still open, changes to
+frozen tests, and anything skipped or unverified.
